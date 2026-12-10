@@ -1655,6 +1655,20 @@ ul.order_details {
 		width: 100%;
 	}
 
+	select {
+		padding: ms(-2);
+		background-color: darken($body-background, 5%);
+		color: $color_body;
+		border: 0;
+		box-sizing: border-box;
+		font-weight: 400;
+		box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.125);
+
+		&:focus {
+			background-color: darken($body-background, 7%);
+		}
+	}
+
 	input[type="checkbox"],
 	input[type="radio"] {
 		width: auto;
@@ -1673,14 +1687,16 @@ ul.order_details {
 
 	&.woocommerce-validated {
 
-		input.input-text {
+		input.input-text,
+		select {
 			box-shadow: inset 2px 0 0 $success;
 		}
 	}
 
 	&.woocommerce-invalid {
 
-		input.input-text {
+		input.input-text,
+		select {
 			box-shadow: inset 2px 0 0 $error;
 		}
 
