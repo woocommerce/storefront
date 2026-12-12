@@ -350,14 +350,19 @@ if ( ! class_exists( 'Storefront' ) ) :
 
 			wp_enqueue_script( 'storefront-navigation', get_template_directory_uri() . '/assets/js/navigation' . $suffix . '.js', array(), $storefront_version, true );
 
-			if ( has_nav_menu( 'handheld' ) ) {
-				$storefront_l10n = array(
-					'expand'   => __( 'Expand child menu', 'storefront' ),
-					'collapse' => __( 'Collapse child menu', 'storefront' ),
-				);
+			// Always localize: navigation.js reads storefrontScreenReaderText
+			// whenever the handheld navigation container has child items.
+			// Gating this on has_nav_menu( 'handheld' ) at enqueue time left
+			// the object undefined (and navigation.js throwing a
+			// ReferenceError) whenever that container was rendered without a
+			// menu assigned to the 'handheld' location at that point, e.g.
+			// when menu locations are filtered or a child theme renders it.
+			$storefront_l10n = array(
+				'expand'   => __( 'Expand child menu', 'storefront' ),
+				'collapse' => __( 'Collapse child menu', 'storefront' ),
+			);
 
-				wp_localize_script( 'storefront-navigation', 'storefrontScreenReaderText', $storefront_l10n );
-			}
+			wp_localize_script( 'storefront-navigation', 'storefrontScreenReaderText', $storefront_l10n );
 
 			if ( is_page_template( 'template-homepage.php' ) && has_post_thumbnail() ) {
 				wp_enqueue_script( 'storefront-homepage', get_template_directory_uri() . '/assets/js/homepage' . $suffix . '.js', array(), $storefront_version, true );
