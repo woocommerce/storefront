@@ -3115,19 +3115,32 @@ dl.variation {
 		}
 	}
 
-	.addresses {
+	.woocommerce-MyAccount-content .col2-set.woocommerce-Addresses {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: ms(3);
+
+		.woocommerce-Address {
+			flex: 1;
+			width: auto;
+			max-width: 100%;
+			margin-right: 0;
+		}
 
 		header.title {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			column-gap: ms(-2);
 
-			@include clearfix;
-
-			a {
-				float: right;
-				overflow: hidden;
+			h2,
+			h3 {
+				min-width: 0;
 			}
 
-			h3 {
-				float: left;
+			a {
+				flex-shrink: 0;
+				overflow: hidden;
 			}
 		}
 	}
